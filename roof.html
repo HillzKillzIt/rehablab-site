@@ -45,6 +45,7 @@ input[type=text],input[type=tel],input[type=email]{font:inherit;font-weight:400;
 .go:disabled{opacity:.35;cursor:not-allowed}
 .backbtn{background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:10px;color:#0D0D0F}
 .consent{font-size:12px;line-height:1.45;color:#4A4A55;display:flex;gap:8px;align-items:flex-start}
+.consent a{color:#C94A00}
 .consent input{margin-top:2px;width:18px;height:18px;flex:none}
 .err{color:#B3261E;font-weight:700;min-height:20px;margin:6px 0 0;font-size:14px}
 .done h2{font-family:Bungee,sans-serif;font-weight:400;font-size:30px;line-height:1.05;margin:0}
@@ -186,7 +187,7 @@ footer{color:#B9B9C2;font-size:13px;margin:48px 0 20px;line-height:1.6}
 </div>
 <label class="f">Mobile phone<input type="tel" name="phone" autocomplete="tel" required></label>
 <label class="f">Email<input type="email" name="email" autocomplete="email"></label>
-<label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>By submitting, I agree Rehab Lab may call or text me about my project at the number above, including with automated technology. Consent isn't required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>
+<label class="consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, text me about my estimate and project. Rehab Lab may send texts to the number above. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. Optional: you can get an estimate without checking this. <a href="/privacy" target="_blank">Privacy Policy</a> · <a href="/terms#texting" target="_blank">Texting Terms</a></span></label>
 </div>
 
 <p class="err" id="err" role="alert"></p>
@@ -216,7 +217,7 @@ footer{color:#B9B9C2;font-size:13px;margin:48px 0 20px;line-height:1.6}
 </section>
 </div>
 
-<footer>Rehab Lab · 66 E Main St, Waynesboro, PA 17268 · (717) 408-6805 · MHIC #[XXXXXX] · PA HIC #[PA0XXXXXX] · Licensed &amp; insured · A Cash To Close company</footer>
+<footer>Rehab Lab · 66 E Main St, Waynesboro, PA 17268 · (717) 408-6805 · MHIC #[XXXXXX] · PA HIC #[PA0XXXXXX] · Licensed &amp; insured · A Cash To Close company<br><a href="/privacy" style="color:inherit">Privacy Policy</a> · <a href="/terms" style="color:inherit">Terms</a></footer>
 </div>
 
 <script>
