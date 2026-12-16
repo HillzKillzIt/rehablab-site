@@ -177,7 +177,7 @@ a{color:#C94A00}a:hover{color:#E7F905}
 <span style="background: #0D0D0F; color: #FFFFFF; padding: 10px 16px; border-radius: 999px; font-weight: 700">Frederick Co., MD</span>
 </div>
 </div>
-<form id="estimate" action="FORM_ENDPOINT" method="POST" style="flex: 1 1 420px; min-width: 0; background: #FF6A13; color: #0D0D0F; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px; box-shadow: 12px 12px 0 #0D0D0F">
+<form id="estimate" action="https://c2cdaily.com/api/public/rehab/lead" method="POST" style="flex: 1 1 420px; min-width: 0; background: #FF6A13; color: #0D0D0F; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px; box-shadow: 12px 12px 0 #0D0D0F">
 <h2 style="margin: 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.05">GET A FREE ESTIMATE</h2>
 <p style="margin: 0; font-size: 17px">Tell us about the job. A real human calls you back.</p>
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Name<input type="text" name="name" required autocomplete="name" style="font: inherit; font-weight: 400; padding: 14px; border-radius: 12px; border: 3px solid #0D0D0F"></label>
@@ -200,5 +200,23 @@ a{color:#C94A00}a:hover{color:#E7F905}
 </div>
 </footer>
 </div>
+<script>
+(function(){
+  var f = document.getElementById('estimate'); if (!f) return;
+  var hp = document.createElement('input'); hp.type='text'; hp.name='website_url'; hp.tabIndex=-1; hp.autocomplete='off'; hp.setAttribute('aria-hidden','true'); hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px'; f.appendChild(hp);
+  var src = document.createElement('input'); src.type='hidden'; src.name='source'; var p = new URLSearchParams(location.search); src.value = p.get('src') || p.get('utm_source') || 'website'; f.appendChild(src);
+  var form = document.createElement('input'); form.type='hidden'; form.name='form'; form.value='Homepage estimate form'; f.appendChild(form);
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = f.querySelector('button[type=submit]'); var label = btn.textContent;
+    var phone = (f.querySelector('[name=phone]').value || '').replace(/\D/g,'');
+    if (!f.querySelector('[name=name]').value.trim() || phone.length < 10) { alert('Please enter your name and a 10-digit phone number.'); return; }
+    btn.disabled = true; btn.textContent = 'SENDING…';
+    fetch(f.action, {method: 'POST', body: new URLSearchParams(new FormData(f))})
+      .then(function(r){ if (!r.ok) throw new Error(); f.innerHTML = '<h2 style="margin:0;font-family:Bungee,sans-serif;font-weight:400;font-size:34px;line-height:1.05">GOT IT! YOU\u2019RE IN THE LAB.</h2><p style="margin:0;font-size:18px;line-height:1.5">A real person from Rehab Lab will call or text you shortly. Need us now? Call <a href="tel:+17174086805" style="color:#0D0D0F;font-weight:700">(717) 408-6805</a>.</p>'; })
+      .catch(function(){ btn.disabled = false; btn.textContent = label; alert('That didn\u2019t go through. Please call or text (717) 408-6805.'); });
+  });
+})();
+</script>
 </body>
 </html>
